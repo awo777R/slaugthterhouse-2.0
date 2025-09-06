@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial Recursivo Slaughterhouse</title>
+  <!-- Vincular CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Factorial con Recursividad 🔥</h1>
+
+  <p>Ingresa un número:</p>
+  <input type="number" id="numero" min="0" value="5">
+  <br>
+  <button onclick="calcular()">Calcular Factorial</button>
+
+  <p id="resultado"></p>
+  <div id="extra"></div>
+
+  <script>
+    // ✅ Función recursiva para factorial
+    function factorial(n) {
+      if (n < 0) return "No existe factorial para negativos";
+      if (n === 0 || n === 1) return 1;
+      return n * factorial(n - 1);
+    }
+
+    // ✅ Ejemplo de funciones predefinidas
+    function ejemplosFuncionesPredefinidas() {
+      let cadena = "geometry dash slaughterhouse";
+      let mayus = cadena.toUpperCase();
+      let arreglo = [3, 1, 4, 1, 5];
+      let ordenado = arreglo.sort();
+      let potencia = Math.pow(2, 5);
+
+      return `
+        <b>Funciones predefinidas:</b><br>
+        Texto original: ${cadena}<br>
+        En mayúsculas: ${mayus}<br>
+        Arreglo original: [3,1,4,1,5]<br>
+        Arreglo ordenado: ${ordenado.join(", ")}<br>
+        Potencia 2^5 = ${potencia}<br><br>
+        <b>¿Qué es un arreglo?</b><br>
+        Es una estructura que permite almacenar múltiples valores en una sola variable.
+        Ejemplo: [1,2,3,4]
+      `;
+    }
+
+    // ✅ Acción del botón
+    function calcular() {
+      const n = parseInt(document.getElementById("numero").value);
+      const res = factorial(n);
+      document.getElementById("resultado").innerHTML =
+        "Factorial de " + n + " = " + res;
+      document.getElementById("extra").innerHTML = ejemplosFuncionesPredefinidas();
+    }
+  </script>
+</body>
+</html>
